@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" width="900" height="320" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+  <rect width="900" height="320" rx="12" fill="#0f172a"/>
+  <text x="450" y="38" text-anchor="middle" fill="#f8fafc" font-size="19" font-weight="700">EFK Centralized Logging Pipeline (Namespace: logging)</text>
+
+  <rect x="40" y="95" width="180" height="130" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+  <text x="130" y="130" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">Cluster Workloads</text>
+  <text x="130" y="155" text-anchor="middle" fill="#cbd5e1" font-size="12">GitLab CE</text>
+  <text x="130" y="175" text-anchor="middle" fill="#cbd5e1" font-size="12">PostgreSQL &amp; Runner</text>
+  <text x="130" y="195" text-anchor="middle" fill="#cbd5e1" font-size="12">Sample FastAPI App</text>
+  <text x="130" y="214" text-anchor="middle" fill="#94a3b8" font-size="11">/var/log/containers/*.log</text>
+
+  <rect x="265" y="95" width="180" height="130" rx="10" fill="#0f292e" stroke="#14b8a6" stroke-width="2"/>
+  <text x="355" y="132" text-anchor="middle" fill="#f0fdfa" font-size="15" font-weight="700">Fluent Bit</text>
+  <text x="355" y="154" text-anchor="middle" fill="#5eead4" font-size="12">DaemonSet (C Binary)</text>
+  <text x="355" y="178" text-anchor="middle" fill="#cbd5e1" font-size="11">Tails container logs</text>
+  <text x="355" y="196" text-anchor="middle" fill="#cbd5e1" font-size="11">Logstash_Format On</text>
+  <text x="355" y="214" text-anchor="middle" fill="#94a3b8" font-size="11">Low RAM footprint</text>
+
+  <rect x="490" y="95" width="180" height="130" rx="10" fill="#0f292e" stroke="#06b6d4" stroke-width="2"/>
+  <text x="580" y="132" text-anchor="middle" fill="#ecfeff" font-size="15" font-weight="700">Elasticsearch</text>
+  <text x="580" y="154" text-anchor="middle" fill="#67e8f9" font-size="12">Search &amp; Index Engine</text>
+  <text x="580" y="178" text-anchor="middle" fill="#cbd5e1" font-size="11">Port 9200 (HTTP)</text>
+  <text x="580" y="196" text-anchor="middle" fill="#cbd5e1" font-size="11">Heap capped: -Xmx1g</text>
+  <text x="580" y="214" text-anchor="middle" fill="#94a3b8" font-size="11">Index: logstash-*</text>
+
+  <rect x="715" y="95" width="150" height="130" rx="10" fill="#0f292e" stroke="#ec4899" stroke-width="2"/>
+  <text x="790" y="132" text-anchor="middle" fill="#fdf2f8" font-size="15" font-weight="700">Kibana</text>
+  <text x="790" y="154" text-anchor="middle" fill="#f9a8d4" font-size="12">Web Log Explorer</text>
+  <text x="790" y="178" text-anchor="middle" fill="#cbd5e1" font-size="11">Port 5601</text>
+  <text x="790" y="196" text-anchor="middle" fill="#cbd5e1" font-size="11">Discover &amp; Data Views</text>
+  <text x="790" y="214" text-anchor="middle" fill="#94a3b8" font-size="11">localhost:5601</text>
+
+  <line x1="220" y1="160" x2="261" y2="160" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="445" y1="160" x2="486" y2="160" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="670" y1="160" x2="711" y2="160" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrow)"/>
+</svg>
