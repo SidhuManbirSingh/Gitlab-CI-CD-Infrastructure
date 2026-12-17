@@ -1,85 +1,90 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Arial, sans-serif">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
     </marker>
   </defs>
-  <rect width="960" height="540" rx="12" fill="#0f172a"/>
-  <text x="480" y="36" text-anchor="middle" fill="#f8fafc" font-size="20" font-weight="700">Self-Hosted GitLab CI/CD Infrastructure — Full Stack Overview</text>
+
+  <!-- Background -->
+  <rect width="960" height="540" fill="#ffffff" stroke="#1e293b" stroke-opacity="0.15" stroke-width="1"/>
+  <text x="480" y="36" text-anchor="middle" fill="#1e293b" font-size="18" font-weight="700">Self-Hosted GitLab CI/CD Infrastructure — Full Stack Overview</text>
 
   <!-- Browser & Ingress -->
-  <rect x="40" y="70" width="160" height="66" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-  <text x="120" y="99" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">User / Developer</text>
-  <text x="120" y="120" text-anchor="middle" fill="#94a3b8" font-size="12">HTTPS :443 / SSH :30022</text>
+  <rect x="40" y="68" width="160" height="72" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="120" y="99" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="700">User / Developer</text>
+  <text x="120" y="119" text-anchor="middle" fill="#1e293b" fill-opacity="0.7" font-size="11">HTTPS :443 / SSH :30022</text>
 
-  <rect x="250" y="64" width="210" height="78" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
-  <text x="355" y="92" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">NGINX Ingress + Cert-Manager</text>
-  <text x="355" y="112" text-anchor="middle" fill="#86efac" font-size="12">TLS Termination (gitlab.local)</text>
-  <text x="355" y="129" text-anchor="middle" fill="#94a3b8" font-size="11">grafana.local | minikube-issuer</text>
+  <rect x="245" y="64" width="215" height="80" rx="6" fill="#2563eb" fill-opacity="0.06" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="352" y="92" text-anchor="middle" fill="#2563eb" font-size="13" font-weight="700">NGINX Ingress + Cert-Manager</text>
+  <text x="352" y="112" text-anchor="middle" fill="#1e293b" font-size="11">TLS Termination (gitlab.local)</text>
+  <text x="352" y="129" text-anchor="middle" fill="#1e293b" fill-opacity="0.7" font-size="11">grafana.local | minikube-issuer</text>
 
   <!-- gitlab namespace box -->
-  <rect x="30" y="170" width="630" height="340" rx="12" fill="#111827" stroke="#334155" stroke-width="2" stroke-dasharray="6 4"/>
-  <text x="50" y="195" fill="#38bdf8" font-size="13" font-weight="700">Kubernetes Namespace: gitlab</text>
+  <rect x="30" y="172" width="630" height="338" rx="8" fill="#1e293b" fill-opacity="0.02" stroke="#1e293b" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="48" y="196" fill="#2563eb" font-size="12" font-weight="700">Kubernetes Namespace: gitlab</text>
 
   <!-- GitLab CE -->
-  <rect x="235" y="215" width="230" height="84" rx="10" fill="#31102f" stroke="#f97316" stroke-width="2"/>
-  <text x="350" y="245" text-anchor="middle" fill="#fff7ed" font-size="15" font-weight="700">GitLab CE (17.9.1)</text>
-  <text x="350" y="266" text-anchor="middle" fill="#fdba74" font-size="12">Git Repos, CI/CD, Web UI</text>
-  <text x="350" y="284" text-anchor="middle" fill="#cbd5e1" font-size="11">Service: gitlab-service:80</text>
+  <rect x="235" y="216" width="230" height="84" rx="6" fill="#2563eb" fill-opacity="0.08" stroke="#2563eb" stroke-width="2"/>
+  <text x="350" y="246" text-anchor="middle" fill="#2563eb" font-size="14" font-weight="700">GitLab CE (17.9.1)</text>
+  <text x="350" y="266" text-anchor="middle" fill="#1e293b" font-size="12">Git Repos, CI/CD, Web UI</text>
+  <text x="350" y="284" text-anchor="middle" fill="#1e293b" fill-opacity="0.7" font-size="11">Service: gitlab-service:80</text>
 
   <!-- PostgreSQL -->
-  <rect x="55" y="370" width="190" height="82" rx="10" fill="#0f2942" stroke="#3b82f6" stroke-width="2"/>
-  <text x="150" y="400" text-anchor="middle" fill="#eff6ff" font-size="14" font-weight="700">PostgreSQL 16</text>
-  <text x="150" y="420" text-anchor="middle" fill="#93c5fd" font-size="12">ClusterIP :5432 (Internal)</text>
-  <text x="150" y="438" text-anchor="middle" fill="#fca5a5" font-size="11">NetworkPolicy: app=gitlab only</text>
+  <rect x="55" y="372" width="190" height="84" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="150" y="401" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="700">PostgreSQL 16</text>
+  <text x="150" y="421" text-anchor="middle" fill="#1e293b" fill-opacity="0.75" font-size="11">ClusterIP :5432 (Internal)</text>
+  <text x="150" y="439" text-anchor="middle" fill="#2563eb" font-size="11" font-weight="600">NetworkPolicy: app=gitlab only</text>
 
   <!-- GitLab Runner -->
-  <rect x="275" y="370" width="195" height="82" rx="10" fill="#1e1b4b" stroke="#a855f7" stroke-width="2"/>
-  <text x="372" y="398" text-anchor="middle" fill="#f5f3ff" font-size="14" font-weight="700">GitLab Runner</text>
-  <text x="372" y="418" text-anchor="middle" fill="#d8b4fe" font-size="12">Kubernetes Executor</text>
-  <text x="372" y="436" text-anchor="middle" fill="#cbd5e1" font-size="11">Ephemeral Job Pods (No Docker Sock)</text>
+  <rect x="275" y="372" width="195" height="84" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="372" y="401" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="700">GitLab Runner</text>
+  <text x="372" y="421" text-anchor="middle" fill="#1e293b" fill-opacity="0.75" font-size="11">Kubernetes Executor</text>
+  <text x="372" y="439" text-anchor="middle" fill="#1e293b" fill-opacity="0.7" font-size="11">Ephemeral Job Pods (No Docker Sock)</text>
 
   <!-- Sample FastAPI App -->
-  <rect x="495" y="370" width="145" height="82" rx="10" fill="#064e3b" stroke="#10b981" stroke-width="2"/>
-  <text x="567" y="398" text-anchor="middle" fill="#ecfdf5" font-size="14" font-weight="700">Sample API</text>
-  <text x="567" y="418" text-anchor="middle" fill="#6ee7b7" font-size="12">FastAPI Python</text>
-  <text x="567" y="436" text-anchor="middle" fill="#cbd5e1" font-size="11">/health &amp; /metrics</text>
+  <rect x="495" y="372" width="145" height="84" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="567" y="401" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="700">Sample API</text>
+  <text x="567" y="421" text-anchor="middle" fill="#1e293b" fill-opacity="0.75" font-size="11">FastAPI Python</text>
+  <text x="567" y="439" text-anchor="middle" fill="#2563eb" font-size="11">/health &amp; /metrics</text>
 
   <!-- Monitoring Box -->
-  <rect x="500" y="64" width="160" height="84" rx="10" fill="#1e293b" stroke="#eab308" stroke-width="2"/>
-  <text x="580" y="92" text-anchor="middle" fill="#fefce8" font-size="14" font-weight="700">Prometheus</text>
-  <text x="580" y="112" text-anchor="middle" fill="#fde047" font-size="12">Metrics Scraper</text>
-  <text x="580" y="130" text-anchor="middle" fill="#cbd5e1" font-size="11">RBAC + K8s SD</text>
+  <rect x="500" y="64" width="160" height="80" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="580" y="92" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="700">Prometheus</text>
+  <text x="580" y="112" text-anchor="middle" fill="#1e293b" fill-opacity="0.75" font-size="11">Metrics Scraper</text>
+  <text x="580" y="129" text-anchor="middle" fill="#1e293b" fill-opacity="0.7" font-size="11">RBAC + K8s SD</text>
 
-  <rect x="710" y="64" width="210" height="84" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
-  <text x="815" y="92" text-anchor="middle" fill="#fffbeb" font-size="14" font-weight="700">Grafana</text>
-  <text x="815" y="112" text-anchor="middle" fill="#fcd34d" font-size="12">Dashboards &amp; Alerts</text>
-  <text x="815" y="130" text-anchor="middle" fill="#cbd5e1" font-size="11">Source: prometheus-service:9090</text>
+  <rect x="705" y="64" width="215" height="80" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="812" y="92" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="700">Grafana</text>
+  <text x="812" y="112" text-anchor="middle" fill="#1e293b" fill-opacity="0.75" font-size="11">Dashboards &amp; Alerts</text>
+  <text x="812" y="129" text-anchor="middle" fill="#1e293b" fill-opacity="0.7" font-size="11">Source: prometheus-service:9090</text>
 
   <!-- Logging Namespace Box -->
-  <rect x="690" y="170" width="240" height="340" rx="12" fill="#111827" stroke="#334155" stroke-width="2" stroke-dasharray="6 4"/>
-  <text x="710" y="195" fill="#14b8a6" font-size="13" font-weight="700">Namespace: logging (EFK)</text>
+  <rect x="690" y="172" width="240" height="338" rx="8" fill="#1e293b" fill-opacity="0.02" stroke="#1e293b" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="708" y="196" fill="#2563eb" font-size="12" font-weight="700">Namespace: logging (EFK)</text>
 
-  <rect x="715" y="220" width="190" height="68" rx="10" fill="#0f292e" stroke="#14b8a6" stroke-width="2"/>
-  <text x="810" y="248" text-anchor="middle" fill="#f0fdfa" font-size="14" font-weight="700">Fluent Bit</text>
-  <text x="810" y="268" text-anchor="middle" fill="#5eead4" font-size="12">DaemonSet Log Shipper</text>
+  <rect x="715" y="220" width="190" height="68" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="810" y="248" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="700">Fluent Bit</text>
+  <text x="810" y="268" text-anchor="middle" fill="#1e293b" fill-opacity="0.75" font-size="11">DaemonSet Log Shipper</text>
 
-  <rect x="715" y="315" width="190" height="68" rx="10" fill="#0f292e" stroke="#06b6d4" stroke-width="2"/>
-  <text x="810" y="343" text-anchor="middle" fill="#ecfeff" font-size="14" font-weight="700">Elasticsearch</text>
-  <text x="810" y="363" text-anchor="middle" fill="#67e8f9" font-size="12">Log Storage (-Xmx1g)</text>
+  <rect x="715" y="315" width="190" height="68" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="810" y="343" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="700">Elasticsearch</text>
+  <text x="810" y="363" text-anchor="middle" fill="#1e293b" fill-opacity="0.75" font-size="11">Log Storage (-Xmx1g)</text>
 
-  <rect x="715" y="410" width="190" height="68" rx="10" fill="#0f292e" stroke="#ec4899" stroke-width="2"/>
-  <text x="810" y="438" text-anchor="middle" fill="#fdf2f8" font-size="14" font-weight="700">Kibana</text>
-  <text x="810" y="458" text-anchor="middle" fill="#f9a8d4" font-size="12">Log Search UI (:5601)</text>
+  <rect x="715" y="410" width="190" height="68" rx="6" fill="#2563eb" fill-opacity="0.06" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="810" y="438" text-anchor="middle" fill="#2563eb" font-size="13" font-weight="700">Kibana</text>
+  <text x="810" y="458" text-anchor="middle" fill="#1e293b" font-size="11">Log Search UI (:5601)</text>
 
   <!-- Arrows -->
-  <line x1="200" y1="103" x2="246" y2="103" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
-  <line x1="355" y1="142" x2="355" y2="211" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
-  <line x1="270" y1="299" x2="180" y2="366" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
-  <line x1="355" y1="299" x2="370" y2="366" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
-  <line x1="470" y1="411" x2="491" y2="411" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
-  <line x1="465" y1="230" x2="540" y2="152" stroke="#eab308" stroke-width="2" marker-end="url(#arrow)"/>
-  <line x1="660" y1="106" x2="706" y2="106" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrow)"/>
-  <line x1="810" y1="288" x2="810" y2="311" stroke="#14b8a6" stroke-width="2" marker-end="url(#arrow)"/>
-  <line x1="810" y1="383" x2="810" y2="406" stroke="#ec4899" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="200" y1="104" x2="241" y2="104" stroke="#2563eb" stroke-width="1.75" marker-end="url(#arrow-accent)"/>
+  <line x1="352" y1="144" x2="352" y2="212" stroke="#2563eb" stroke-width="1.75" marker-end="url(#arrow-accent)"/>
+  <line x1="270" y1="300" x2="180" y2="368" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="355" y1="300" x2="370" y2="368" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="470" y1="414" x2="491" y2="414" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="465" y1="230" x2="540" y2="148" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="660" y1="104" x2="701" y2="104" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="810" y1="288" x2="810" y2="311" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="810" y1="383" x2="810" y2="406" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
 </svg>

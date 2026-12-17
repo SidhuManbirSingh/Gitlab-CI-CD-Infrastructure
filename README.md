@@ -21,7 +21,7 @@ It also includes a real **Python FastAPI microservice** (`app/`) with `/health` 
 
 ### Animated Architecture Walkthrough
 
-> 🎬 **[Watch the animated architecture walkthrough (MP4)](assets/architecture-walkthrough.mp4)** — End-to-end animation of HTTPS ingress traffic, GitLab CE, PostgreSQL, ephemeral CI runner pods, Prometheus/Grafana metrics, and centralized logging.
+> **[Watch the animated architecture walkthrough (MP4)](assets/architecture-walkthrough.mp4)** — End-to-end animation of HTTPS ingress traffic, GitLab CE, PostgreSQL, ephemeral CI runner pods, Prometheus/Grafana metrics, and centralized logging.
 
 ### Multi-Stage CI/CD Pipeline (Kubernetes Executor)
 
