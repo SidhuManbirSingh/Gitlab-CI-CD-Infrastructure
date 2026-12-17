@@ -19,6 +19,11 @@ data:
         static_configs:
           - targets: ['gitlab-service.gitlab.svc.cluster.local:80']
 
+      - job_name: 'sample-api'
+        metrics_path: /metrics
+        static_configs:
+          - targets: ['sample-api-service.gitlab.svc.cluster.local:80']
+
       # Scrape nodes dynamically via Kubernetes SD (kubelet)
       - job_name: 'kubernetes-nodes'
         kubernetes_sd_configs:

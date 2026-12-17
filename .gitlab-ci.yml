@@ -1,0 +1,65 @@
+# .gitlab-ci.yml — Multi-stage CI/CD Pipeline for the Sample FastAPI Microservice
+# Runs on the GitLab Runner Kubernetes Executor (isolated ephemeral pods per job).
+
+stages:
+  - lint
+  - test
+  - build
+  - deploy
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+
+lint:
+  stage: lint
+  image: python:3.12-slim
+  script:
+    - pip install --no-cache-dir ruff
+    - ruff check app/
+
+test:
+  stage: test
+  image: python:3.12-slim
+  script:
+    - pip install --no-cache-dir -r app/requirements-dev.txt
+    - PYTHONPATH=app pytest -v --junitxml=report.xml app/tests/
+  artifacts:
+    when: always
+    reports:
+      junit: report.xml
+
+build:
+  stage: build
+  image:
+    name: gcr.io/kaniko-project/executor:v1.23.2-debug
+    entrypoint: [""]
+  script:
+    - |
+      if [ -n "$CI_REGISTRY_IMAGE" ]; then
+        mkdir -p /kaniko/.docker
+        echo "{\"auths\":{\"${CI_REGISTRY}\":{\"auth\":\"$(printf "%s:%s" "${CI_REGISTRY_USER}" "${CI_REGISTRY_PASSWORD}" | base64 | tr -d '\n')\"}}}" > /kaniko/.docker/config.json
+        /kaniko/executor \
+          --context "${CI_PROJECT_DIR}/app" \
+          --dockerfile "${CI_PROJECT_DIR}/app/Dockerfile" \
+          --destination "${CI_REGISTRY_IMAGE}:${CI_COMMIT_SHORT_SHA}" \
+          --destination "${CI_REGISTRY_IMAGE}:latest"
+      else
+        echo "CI_REGISTRY_IMAGE not set; running rootless Kaniko build validation (--no-push)"
+        /kaniko/executor \
+          --context "${CI_PROJECT_DIR}/app" \
+          --dockerfile "${CI_PROJECT_DIR}/app/Dockerfile" \
+          --no-push
+      fi
+
+deploy:
+  stage: deploy
+  image: alpine/k8s:1.31.2
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    - kubectl apply -f app/k8s/deployment.yaml
+    - |
+      if [ -n "$CI_REGISTRY_IMAGE" ]; then
+        kubectl -n gitlab set image deployment/sample-api sample-api="${CI_REGISTRY_IMAGE}:${CI_COMMIT_SHORT_SHA}"
+      fi
+    - kubectl -n gitlab rollout status deployment/sample-api --timeout=120s

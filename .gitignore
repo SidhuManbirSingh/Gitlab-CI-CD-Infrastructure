@@ -10,6 +10,10 @@ nginx/ssl/*.key
 desktop.ini
 Thumbs.db
 
+# Ignore Python bytecode
+__pycache__/
+*.pyc
+
 # Ignore local agent documentation folder
 agent/
 
