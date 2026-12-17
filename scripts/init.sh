@@ -32,6 +32,7 @@ echo "=> Ensuring scripts are executable"
 chmod +x scripts/backup.sh
 chmod +x scripts/init.sh
 chmod +x scripts/deploy-k8s.sh
+chmod +x scripts/bootstrap.sh
 
 echo "Initialization complete! Your environment is ready."
 echo "If you have not done so, generate your SSL certificates, populate docker/.env, and create k8s/base/secrets.yaml from secrets.yaml.example."
