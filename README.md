@@ -19,6 +19,10 @@ It also includes a real **Python FastAPI microservice** (`app/`) with `/health` 
 
 ![Full Stack Architecture Overview](assets/architecture-overview.svg)
 
+### Animated Architecture Walkthrough
+
+> 🎬 **[Watch the animated architecture walkthrough (MP4)](assets/architecture-walkthrough.mp4)** — End-to-end animation of HTTPS ingress traffic, GitLab CE, PostgreSQL, ephemeral CI runner pods, Prometheus/Grafana metrics, and centralized logging.
+
 ### Multi-Stage CI/CD Pipeline (Kubernetes Executor)
 
 ![CI/CD Pipeline Flow](assets/cicd-pipeline.svg)
@@ -122,8 +126,9 @@ Gitlab-CI-CD-Infrastructure/
 │   └── tests/
 │       └── test_main.py             # Unit tests for API & Prometheus metrics
 │
-├── assets/                          # Architecture SVGs & curated screenshots
+├── assets/                          # Architecture SVGs, walkthrough video & screenshots
 │   ├── architecture-overview.svg
+│   ├── architecture-walkthrough.mp4
 │   ├── cicd-pipeline.svg
 │   ├── efk-stack.svg
 │   ├── monitoring-stack.svg
