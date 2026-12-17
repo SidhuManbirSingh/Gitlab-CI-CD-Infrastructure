@@ -25,3 +25,36 @@ roleRef:
   kind: ClusterRole
   name: gitlab-prometheus-node-viewer
   apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: gitlab-runner
+  namespace: gitlab
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: gitlab-runner-executor
+  namespace: gitlab
+rules:
+- apiGroups: [""]
+  resources: ["pods", "pods/exec", "pods/attach", "pods/log", "secrets", "configmaps", "services"]
+  verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+- apiGroups: ["apps"]
+  resources: ["deployments"]
+  verbs: ["get", "list", "watch", "create", "update", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: gitlab-runner-executor-binding
+  namespace: gitlab
+subjects:
+- kind: ServiceAccount
+  name: gitlab-runner
+  namespace: gitlab
+roleRef:
+  kind: Role
+  name: gitlab-runner-executor
+  apiGroup: rbac.authorization.k8s.io

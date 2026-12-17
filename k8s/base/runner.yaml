@@ -10,16 +10,41 @@ metadata:
   name: runner-config-pvc
   namespace: gitlab
 spec:
-  accessModes: [ReadWriteOnce]  # Mounted by a single node
+  accessModes: [ReadWriteOnce]
   resources:
     requests:
-      storage: 1Gi  # Small size (only config files)
+      storage: 1Gi
+
+---
+# -------------------------------
+# ConfigMap: Kubernetes Executor Template
+# Spawns isolated, ephemeral Kubernetes pods per CI/CD job
+# instead of mounting the host /var/run/docker.sock
+# -------------------------------
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: gitlab-runner-config
+  namespace: gitlab
+data:
+  config.template.toml: |
+    [[runners]]
+      executor = "kubernetes"
+      [runners.kubernetes]
+        namespace = "gitlab"
+        image = "python:3.12-slim"
+        service_account = "gitlab-runner"
+        poll_timeout = 180
+        cpu_request = "100m"
+        memory_request = "128Mi"
+        cpu_limit = "1000m"
+        memory_limit = "1Gi"
 
 ---
 # -------------------------------
 # Deployment Definition
-# Runs GitLab Runner inside Kubernetes
-# Responsible for executing CI/CD jobs
+# Runs GitLab Runner inside Kubernetes using the Kubernetes Executor
 # -------------------------------
 
 apiVersion: apps/v1
@@ -28,13 +53,13 @@ metadata:
   name: gitlab-runner
   namespace: gitlab
 spec:
-  replicas: 1  # One runner instance (can scale later for parallel jobs)
+  replicas: 1
   strategy:
     type: Recreate
 
   selector:
     matchLabels:
-      app: gitlab-runner  # Must match pod labels
+      app: gitlab-runner
 
   template:
     metadata:
@@ -42,47 +67,42 @@ spec:
         app: gitlab-runner
 
     spec:
+      serviceAccountName: gitlab-runner
+
       containers:
         - name: gitlab-runner
-          image: gitlab/gitlab-runner:v17.9.1  # Official GitLab Runner image
+          image: gitlab/gitlab-runner:v17.9.1
+          securityContext:
+            allowPrivilegeEscalation: false
 
-          # -------------------------------
-          # Resource Allocation
-          # Controls CPU & memory usage
-          # -------------------------------
           resources:
             requests:
-              memory: "256Mi"  # Minimum guaranteed memory
-              cpu: "200m"      # 0.2 CPU
+              memory: "256Mi"
+              cpu: "200m"
             limits:
-              memory: "1Gi"    # Max memory
-              cpu: "1000m"     # 1 CPU
+              memory: "1Gi"
+              cpu: "1000m"
 
-          # -------------------------------
-          # Volume Mounts
-          # -------------------------------
+          livenessProbe:
+            exec:
+              command: ["pgrep", "gitlab-runner"]
+            initialDelaySeconds: 30
+            periodSeconds: 30
+
           volumeMounts:
             - name: runner-config-storage
               mountPath: /etc/gitlab-runner
-              # Stores runner configuration (config.toml, registration)
 
-            - name: docker-socket
-              mountPath: /var/run/docker.sock
-              # Allows runner to communicate with host Docker daemon
-              # Enables Docker-in-Docker style builds (⚠️ security risk)
+            - name: runner-template-config
+              mountPath: /etc/gitlab-runner/config.template.toml
+              subPath: config.template.toml
+              readOnly: true
 
-      # -------------------------------
-      # Volumes Definition
-      # -------------------------------
       volumes:
         - name: runner-config-storage
           persistentVolumeClaim:
             claimName: runner-config-pvc
-            # Links PVC to store runner config
 
-        - name: docker-socket
-          hostPath:
-            path: /var/run/docker.sock
-            type: Socket
-            # Mounts host Docker socket into container
-            # Required for building/running Docker containers in CI jobs
+        - name: runner-template-config
+          configMap:
+            name: gitlab-runner-config
