@@ -42,16 +42,16 @@ echo "⏳ Waiting for GitLab..."
 kubectl wait --for=condition=ready pod -l app=gitlab -n gitlab --timeout=120s 2>/dev/null || true
 
 echo "⏳ Waiting for Grafana..."
-kubectl wait --for=condition=ready pod -l app.kubernetes.io/name=grafana -n gitlab --timeout=120s 2>/dev/null || true
+kubectl wait --for=condition=ready pod -l app=grafana -n gitlab --timeout=120s 2>/dev/null || true
 
 
 echo ""
 echo "✅ Core systems verified. Initializing secure tunnels in the background..."
 
 # Spin up port-forwards in the background (&) and pipe their logs to null
-kubectl port-forward svc/gitlab-service 80:80 -n gitlab > /dev/null 2>&1 &
+kubectl port-forward svc/gitlab-service 8080:80 -n gitlab > /dev/null 2>&1 &
 kubectl port-forward svc/prometheus-service 9090:9090 -n gitlab > /dev/null 2>&1 &
-kubectl port-forward svc/grafana 3000:3000 -n gitlab > /dev/null 2>&1 &
+kubectl port-forward svc/grafana-service 3000:80 -n gitlab > /dev/null 2>&1 &
 kubectl port-forward svc/kibana-kibana 5601:5601 -n logging > /dev/null 2>&1 &
 
 echo ""
@@ -61,7 +61,7 @@ echo "==========================================="
 echo "Your dashboards are now permanently linked to your localhost."
 echo "You can click or copy these directly into Chrome:"
 echo ""
-echo " 🦊 GitLab       : http://localhost:80"
+echo " 🦊 GitLab       : http://localhost:8080 (or https://gitlab.local via Ingress)"
 echo " 📊 Grafana      : http://localhost:3000"
 echo " 📈 Prometheus   : http://localhost:9090"
 echo " 🪵 Kibana (EFK) : http://localhost:5601"

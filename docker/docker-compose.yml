@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   postgres:
     image: postgres:16-alpine # Changed the postgres image from v15 to v16 as Gitlab requires version 16 or higher
@@ -22,12 +20,12 @@ services:
       - backend
     healthcheck:
       test: [ "CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}" ]
-      interval: 10s # Changed from 10s to 10scp to prevent GitLab from crashing during CI/CD pipeline execution
+      interval: 10s # Healthcheck interval to ensure Postgres is ready before GitLab starts
       timeout: 5s
       retries: 5
 
   nginx:
-    image: nginx:alpine
+    image: nginx:1.27-alpine
     container_name: gitlab-nginx
     restart: unless-stopped
     ports:
@@ -42,7 +40,7 @@ services:
       - gitlab
 
   gitlab:
-    image: gitlab/gitlab-ce:latest
+    image: gitlab/gitlab-ce:17.9.1-ce.0
     container_name: gitlab-ce
     restart: unless-stopped
     hostname: ${GITLAB_HOSTNAME}
@@ -99,13 +97,14 @@ services:
           cpus: '2.0' # Changed from 1.0 to 2.0 to prevent GitLab from crashing during CI/CD pipeline execution
 
   gitlab-runner:
-    image: gitlab/gitlab-runner:latest
+    image: gitlab/gitlab-runner:v17.9.1
     container_name: gitlab-runner
     restart: unless-stopped
     volumes:
       - runner_config:/etc/gitlab-runner
       - /var/run/docker.sock:/var/run/docker.sock
     networks:
+      - frontend
       - backend
     depends_on:
       - gitlab

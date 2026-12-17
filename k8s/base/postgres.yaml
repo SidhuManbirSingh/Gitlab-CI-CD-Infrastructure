@@ -49,6 +49,8 @@ metadata:
   namespace: gitlab
 spec:
   replicas: 1  # Only 1 instance (PostgreSQL is stateful; scaling needs clustering)
+  strategy:
+    type: Recreate
   
   selector:
     matchLabels:
@@ -81,6 +83,26 @@ spec:
                   name: gitlab-secrets
                   key: postgres-password
                   # Securely pulls DB password from Kubernetes Secret
+
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "1000m"
+              memory: "1Gi"
+
+          readinessProbe:
+            exec:
+              command: ["pg_isready", "-U", "gitlab", "-d", "gitlabhq_production"]
+            initialDelaySeconds: 10
+            periodSeconds: 10
+
+          livenessProbe:
+            exec:
+              command: ["pg_isready", "-U", "gitlab", "-d", "gitlabhq_production"]
+            initialDelaySeconds: 20
+            periodSeconds: 20
 
           # -------------------------------
           # Volume Mount

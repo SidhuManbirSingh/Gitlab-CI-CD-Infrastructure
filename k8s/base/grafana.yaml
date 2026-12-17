@@ -30,6 +30,8 @@ metadata:
   namespace: gitlab
 spec:
   replicas: 1
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: grafana
@@ -43,12 +45,34 @@ spec:
         runAsUser: 472
       containers:
         - name: grafana
-          image: grafana/grafana:latest
+          image: grafana/grafana:11.5.2
           ports:
             - containerPort: 3000
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: 3000
+            initialDelaySeconds: 20
+            periodSeconds: 20
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 10
           env:
             - name: GF_SECURITY_ADMIN_PASSWORD
-              value: "admin" # simple default password; recommend changing after login
+              valueFrom:
+                secretKeyRef:
+                  name: gitlab-secrets
+                  key: grafana-admin-password
           volumeMounts:
             - name: grafana-data-volume
               mountPath: /var/lib/grafana

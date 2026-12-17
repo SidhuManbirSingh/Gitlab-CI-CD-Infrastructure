@@ -24,13 +24,14 @@ if [ "$(ls -A ${SECRETS_DIR})" ]; then
     echo "=> Set secure permissions (600) on existing secret files"
 else
     echo "=> Warning: The secrets directory is currently empty."
-    echo "     Remember to add postgres_password.txt and gitlab_root_password.txt"
+    echo "     Remember to add postgres_password.txt, gitlab_root_password.txt, and gitlab_runner_token.txt"
 fi
 
 # 3. Executable scripts
 echo "=> Ensuring scripts are executable"
 chmod +x scripts/backup.sh
 chmod +x scripts/init.sh
+chmod +x scripts/deploy-k8s.sh
 
 echo "Initialization complete! Your environment is ready."
-echo "If you have not done so, generate your SSL certificates and populate your .env file."
+echo "If you have not done so, generate your SSL certificates, populate docker/.env, and create k8s/base/secrets.yaml from secrets.yaml.example."

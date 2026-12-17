@@ -19,21 +19,35 @@ data:
         static_configs:
           - targets: ['gitlab-service.gitlab.svc.cluster.local:80']
 
-      # ONLY scrape nodes via kubelet (safe version)
+      # Scrape nodes dynamically via Kubernetes SD (kubelet)
       - job_name: 'kubernetes-nodes'
-        static_configs:
-          - targets: ['192.168.49.2:10250']
+        kubernetes_sd_configs:
+          - role: node
         scheme: https
         bearer_token_file: /var/run/secrets/kubernetes.io/serviceaccount/token
         tls_config:
           insecure_skip_verify: true
+        relabel_configs:
+          - source_labels: [__meta_kubernetes_node_address_InternalIP]
+            regex: (.+)
+            target_label: __address__
+            replacement: ${1}:10250
+          - source_labels: [__meta_kubernetes_node_name]
+            target_label: node
 
-      # ONLY cAdvisor via kubelet
+      # Scrape cAdvisor dynamically via Kubernetes SD (kubelet)
       - job_name: 'kubernetes-cadvisor'
-        static_configs:
-          - targets: ['192.168.49.2:10250']
+        kubernetes_sd_configs:
+          - role: node
         metrics_path: /metrics/cadvisor
         scheme: https
         bearer_token_file: /var/run/secrets/kubernetes.io/serviceaccount/token
         tls_config:
           insecure_skip_verify: true
+        relabel_configs:
+          - source_labels: [__meta_kubernetes_node_address_InternalIP]
+            regex: (.+)
+            target_label: __address__
+            replacement: ${1}:10250
+          - source_labels: [__meta_kubernetes_node_name]
+            target_label: node

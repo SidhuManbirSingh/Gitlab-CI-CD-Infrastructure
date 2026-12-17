@@ -29,6 +29,8 @@ metadata:
   namespace: gitlab
 spec:
   replicas: 1  # One runner instance (can scale later for parallel jobs)
+  strategy:
+    type: Recreate
 
   selector:
     matchLabels:
@@ -42,7 +44,7 @@ spec:
     spec:
       containers:
         - name: gitlab-runner
-          image: gitlab/gitlab-runner:latest  # Official GitLab Runner image
+          image: gitlab/gitlab-runner:v17.9.1  # Official GitLab Runner image
 
           # -------------------------------
           # Resource Allocation

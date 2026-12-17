@@ -7,6 +7,11 @@ nginx/ssl/*.key
 
 # Ignore OS-specific files
 .DS_Store
+desktop.ini
+Thumbs.db
+
+# Ignore local agent documentation folder
+agent/
 
 # Ignore the real secrets directory to prevent leaking passwords
 docker/secrets/

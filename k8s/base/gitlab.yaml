@@ -113,6 +113,8 @@ metadata:
   namespace: gitlab
 spec:
   replicas: 1 # GitLab CE is resource intensive, so we start with 1 replica. Scale up if needed. If Scaling Up, consider using GitLab EE for better performance and features.
+  strategy:
+    type: Recreate
   selector: # Selectors are used to identify the pods that belong to this deployment
     matchLabels:
       app: gitlab
@@ -123,7 +125,7 @@ spec:
     spec:
       containers: # Define the container that will run GitLab CE, similar to running GitLab CE in a Docker Compose file, but with Kubernetes-specific configurations for environment variables, ports, resources, and probes.
         - name: gitlab
-          image: gitlab/gitlab-ce:latest # Community Edition Image 
+          image: gitlab/gitlab-ce:17.9.1-ce.0 # Community Edition Image 
           env: # ENVIRONMENT VARIABLES 
             - name: POSTGRES_PASSWORD
               valueFrom:
