@@ -197,15 +197,14 @@ minikube stop
 # Optionally wipe the cluster entirely
 minikube delete
 
-# Then redeploy from scratch
-minikube start --driver=docker
-cd /mnt/c/Users/manbi/Downloads/Project/Project/k8s/base
-kubectl apply -f namespace.yaml
-kubectl apply -f secrets.yaml
-kubectl apply -f configmap.yaml
-kubectl apply -f postgres.yaml
-kubectl apply -f gitlab.yaml
-kubectl apply -f runner.yaml
+# Then redeploy from scratch from the repository root
+minikube start --driver=docker --cpus=4 --memory=8192 --cni=calico
+minikube addons enable ingress
+cp -n k8s/base/secrets.yaml.example k8s/base/secrets.yaml  # Update placeholder values before applying
+kubectl apply -k k8s/base/
+
+# Or run the one-command bootstrap script:
+# ./scripts/bootstrap.sh --with-logging --with-app
 ```
 
 > **Warning:** Deleting the namespace or running `minikube delete` will destroy all PersistentVolumeClaims and all stored GitLab data.
